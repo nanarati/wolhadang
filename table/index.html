@@ -1,62 +1,68 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="background:#07060c">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>월야당 — 할매의 상</title>
+<title>월야당 — 달 뜬 밤에만 불 켜는 집</title>
 <meta name="description" content="옻칠 자개상 위에 산통, 패, 엽전, 붓, 복주머니. 마음 가는 걸 집어 봐." />
 <meta property="og:image" content="../og.jpg" />
 <link rel="icon" href="../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@800&family=Song+Myung&display=swap" rel="stylesheet" />
 <style>
   :root { --gold:#C9A961; --moon:#F3E9D2; --night:#0F0D14; --seal:#B23A2E; }
   * { box-sizing:border-box; margin:0; }
-  html,body { height:100%; background:var(--night); color:var(--moon); font-family:'Gowun Batang',serif; overflow:hidden; }
-  #poster { position:fixed; inset:0; background:#0b0a12 url(./img/plate_sm.jpg) center/cover; transition:opacity .9s; }
-  #poster::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,9,16,.2),rgba(10,9,16,.85)); }
-  canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity 1.2s; }
+  html,body { height:100%; background:#07060c; color:var(--moon); font-family:'Gowun Batang',serif; overflow:hidden; }
+  #poster { position:fixed; inset:0; background:#07060c url(./img/poster.jpg) center/cover; transition:opacity 1.2s; }
+  canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity 1.4s; }
   canvas#gl.on { opacity:1; }
-  .top { position:fixed; left:0; right:0; top:0; padding:22px 36px; display:flex; align-items:center; justify-content:space-between; z-index:5; pointer-events:none; }
-  .logo { font-family:'Nanum Myeongjo',serif; font-size:28px; font-weight:800; letter-spacing:4px; text-shadow:0 2px 12px #000; }
-  .logo small { font-size:14px; color:var(--gold); letter-spacing:2px; margin-right:8px; font-weight:700; }
-  .top a, .top button { pointer-events:auto; }
-  .pill { border:1px solid rgba(201,169,97,.6); color:var(--moon); background:rgba(15,13,20,.55); border-radius:999px; padding:8px 16px; font:14px 'Gowun Batang',serif; cursor:pointer; text-decoration:none; margin-left:8px; }
+  .top { position:fixed; left:0; right:0; top:0; padding:20px 34px; display:flex; align-items:center; justify-content:space-between; z-index:5;
+         background:linear-gradient(180deg, rgba(5,4,10,.78), rgba(5,4,10,0)); pointer-events:none; }
+  #logo { pointer-events:auto; cursor:pointer; display:flex; align-items:center; gap:10px; background:none; border:0; color:var(--moon); }
+  #logo .word { font-family:'Song Myung','Nanum Myeongjo',serif; font-size:32px; letter-spacing:3px; text-shadow:0 2px 10px #000; }
+  #logo .seal { font-family:'Song Myung',serif; font-size:13px; line-height:1.05; color:#fbe9e2; background:var(--seal); padding:4px 4px; border-radius:3px; writing-mode:vertical-rl; box-shadow:0 0 0 1px rgba(255,255,255,.15) inset; }
+  .top .right { pointer-events:auto; }
+  .pill { border:1px solid rgba(201,169,97,.6); color:var(--moon); background:rgba(15,13,20,.6); border-radius:999px; padding:8px 16px; font:14px 'Gowun Batang',serif; cursor:pointer; text-decoration:none; margin-left:8px; }
   .pill:hover { border-color:var(--gold); color:#fff; }
-  .say { position:fixed; left:50%; bottom:46px; transform:translateX(-50%); z-index:5; text-align:center; pointer-events:none; }
-  .say .who { color:var(--seal); font-size:13px; letter-spacing:2px; }
-  .say .line { font-size:21px; margin-top:6px; text-shadow:0 2px 10px #000; }
-  #tip { position:fixed; z-index:6; pointer-events:none; padding:8px 14px; border:1px solid var(--gold); background:rgba(15,13,20,.85); border-radius:4px; font-size:16px; opacity:0; transform:translate(-50%,-140%); transition:opacity .15s; white-space:nowrap; }
+  .say { position:fixed; left:0; right:0; bottom:0; z-index:5; text-align:center; pointer-events:none; padding:90px 20px 34px;
+         background:linear-gradient(0deg, rgba(5,4,10,.88) 0%, rgba(5,4,10,.6) 55%, rgba(5,4,10,0) 100%); }
+  .say .box { display:inline-block; padding:12px 26px 14px; border:1px solid rgba(201,169,97,.5); background:rgba(10,8,14,.72); border-radius:4px; }
+  .say .who { color:#e2685a; font-size:14px; letter-spacing:3px; font-weight:700; }
+  .say .line { font-size:21px; margin-top:4px; transition:opacity .2s; }
+  #load { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:4; font-size:16px; color:var(--gold); letter-spacing:2px; transition:opacity .6s; text-shadow:0 2px 8px #000; }
+  #tip { position:fixed; z-index:6; pointer-events:none; padding:8px 14px; border:1px solid var(--gold); background:rgba(15,13,20,.88); border-radius:4px; font-size:16px; opacity:0; transform:translate(16px,-130%); transition:opacity .15s; white-space:nowrap; }
   #tip b { color:var(--gold); font-weight:700; margin-right:8px; }
-  #flat { position:fixed; inset:auto 0 120px 0; display:none; justify-content:center; gap:12px; flex-wrap:wrap; z-index:5; padding:0 20px; }
-  #flat a { min-width:150px; text-align:center; padding:14px 18px; border:1px solid var(--gold); background:rgba(15,13,20,.75); color:var(--moon); text-decoration:none; border-radius:4px; font-size:17px; }
-  #flat a span { display:block; color:var(--gold); font-size:13px; margin-top:4px; }
-  #flat a:hover { background:rgba(201,169,97,.15); }
+  #flat { position:fixed; left:0; right:0; bottom:170px; display:none; justify-content:center; gap:10px; flex-wrap:wrap; z-index:5; padding:0 18px; }
+  #flat a { flex:1 1 40%; max-width:220px; text-align:center; padding:13px 14px; border:1px solid var(--gold); background:rgba(10,8,14,.82); color:var(--moon); text-decoration:none; border-radius:4px; font-size:17px; }
+  #flat a span { display:block; color:var(--gold); font-size:13px; margin-top:3px; }
   body.flat #flat { display:flex; }
-  #veil { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .6s; z-index:9; }
-  @media (max-width:760px){ .top{padding:16px 18px} .logo{font-size:22px} .logo small{display:none} .pill{padding:6px 12px;font-size:13px} #snd{display:none} #flat{bottom:150px} #flat a{min-width:42%} .say .line{font-size:18px} }
+  body.flat #load { display:none; }
+  #veil { position:fixed; inset:0; background:#0F0D14; opacity:0; pointer-events:none; transition:opacity .55s; z-index:9; }
+  @media (max-width:760px){ .top{padding:14px 16px} #logo .word{font-size:24px} #snd{display:none} .say .line{font-size:17px; word-break:keep-all} #poster{background-position:38% center} }
+  body.shot .top, body.shot .say, body.shot #load { display:none; }
 </style>
-  <script type="module" crossorigin src="./assets/index-CfyN2fZa.js"></script>
+  <script type="module" crossorigin src="./assets/index-DBuqPNaN.js"></script>
 </head>
 <body>
   <div id="poster"></div>
   <canvas id="gl"></canvas>
+  <div id="load">상 차리는 중…</div>
   <div class="top">
-    <div class="logo"><small>月夜堂</small>월야당</div>
-    <div>
+    <button id="logo" aria-label="월야당 앱으로"><span class="word">월야당</span><span class="seal">月夜堂</span></button>
+    <div class="right">
       <button class="pill" id="snd">♪ 소리 꺼짐</button>
-      <a class="pill" href="../?app">그냥 들어가기 →</a>
+      <a class="pill" href="../?app">됐고, 그냥 들어갈겨 →</a>
     </div>
   </div>
   <div id="tip"></div>
   <nav id="flat">
     <a href="../#/today">산통<span>오늘의 한 장</span></a>
-    <a href="../#/tarot">패<span>타로로 묻기</span></a>
+    <a href="../#/tarot">패<span>타로</span></a>
     <a href="../#/saju/new">붓<span>사주 풀이</span></a>
     <a href="../#/newyear">엽전<span>2027 신년운세</span></a>
     <a href="../#/gunghap/new">복주머니<span>궁합</span></a>
   </nav>
-  <div class="say"><div class="who">할매</div><div class="line" id="line">왔어? 상 위에 마음 가는 거 하나 집어 봐.</div></div>
+  <div class="say"><div class="box"><div class="who">할 매</div><div class="line" id="line">왔어? 상 위에 마음 가는 거 하나 집어 봐.</div></div></div>
   <div id="veil"></div>
 </body>
 </html>
