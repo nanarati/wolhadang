@@ -1,6 +1,6 @@
-# 월하당 미리보기
+# 월하당
 
-타로·사주 앱 월하당의 웹 미리보기입니다.
+점집 할매가 봐 주는 사주·타로 웹사이트입니다.
 
 - 보기: https://nanarati.github.io/wolhadang/
-- 소리는 오른쪽 위 "♪ 소리 켜기"를 눌러야 납니다.
+- 개인정보처리방침: https://nanarati.github.io/wolhadang/privacy.html

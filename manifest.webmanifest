@@ -1,0 +1,14 @@
+{
+  "name": "월하당 — 점집 할매가 봐 주는 사주·타로",
+  "short_name": "월하당",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141C38",
+  "theme_color": "#141C38",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
