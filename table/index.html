@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>월하당 — 할매의 상</title>
+<title>월야당 — 할매의 상</title>
 <meta name="description" content="옻칠 자개상 위에 산통, 패, 엽전, 붓, 복주머니. 마음 가는 걸 집어 봐." />
 <meta property="og:image" content="../og.jpg" />
 <link rel="icon" href="../favicon.ico" />
@@ -13,7 +13,7 @@
   :root { --gold:#C9A961; --moon:#F3E9D2; --night:#0F0D14; --seal:#B23A2E; }
   * { box-sizing:border-box; margin:0; }
   html,body { height:100%; background:var(--night); color:var(--moon); font-family:'Gowun Batang',serif; overflow:hidden; }
-  #poster { position:fixed; inset:0; background:#0b0a12 url(./img/screen.jpg) center/cover; transition:opacity .9s; }
+  #poster { position:fixed; inset:0; background:#0b0a12 url(./img/plate_sm.jpg) center/cover; transition:opacity .9s; }
   #poster::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,9,16,.2),rgba(10,9,16,.85)); }
   canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity 1.2s; }
   canvas#gl.on { opacity:1; }
@@ -36,16 +36,16 @@
   #veil { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .6s; z-index:9; }
   @media (max-width:760px){ .top{padding:16px 18px} .logo{font-size:22px} .logo small{display:none} .pill{padding:6px 12px;font-size:13px} #snd{display:none} #flat{bottom:150px} #flat a{min-width:42%} .say .line{font-size:18px} }
 </style>
-  <script type="module" crossorigin src="./assets/index-Bsi6K_Ic.js"></script>
+  <script type="module" crossorigin src="./assets/index-CfyN2fZa.js"></script>
 </head>
 <body>
   <div id="poster"></div>
   <canvas id="gl"></canvas>
   <div class="top">
-    <div class="logo"><small>月下堂</small>월하당</div>
+    <div class="logo"><small>月夜堂</small>월야당</div>
     <div>
       <button class="pill" id="snd">♪ 소리 꺼짐</button>
-      <a class="pill" href="../">그냥 들어가기 →</a>
+      <a class="pill" href="../?app">그냥 들어가기 →</a>
     </div>
   </div>
   <div id="tip"></div>
