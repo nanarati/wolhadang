@@ -42,6 +42,9 @@
   #flat a { flex:1 1 40%; max-width:220px; text-align:center; padding:13px 14px; border:1px solid var(--gold); background:rgba(10,8,14,.82); color:var(--moon); text-decoration:none; border-radius:4px; font-size:17px; }
   #flat a span { display:block; color:var(--gold); font-size:13px; margin-top:3px; }
   body.flat #flat { display:flex; }
+  /* PC: 화면엔 안 보이지만 키보드·스크린리더로는 메뉴에 갈 수 있게 */
+  body:not(.flat) #flat { display:flex; clip-path:inset(50%); height:1px; overflow:hidden; }
+  body:not(.flat) #flat:focus-within { clip-path:none; height:auto; overflow:visible; }
   body.flat #load { display:none; }
   #veil { position:fixed; inset:0; background:#0F0D14; opacity:0; pointer-events:none; transition:opacity .55s; z-index:9; }
   @media (max-width:760px){ .top{padding:14px 16px} #logo .word{font-size:24px} #snd{display:none} .say .line{font-size:17px; word-break:keep-all} #poster{background-position:38% center} }
