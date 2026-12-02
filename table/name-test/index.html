@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>축원 — 이름 쓰기 시험</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#view{position:fixed;inset:0}
+#frame{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;overflow:hidden}
+#cam{position:absolute;inset:0;transform-origin:50% 62%;will-change:transform,filter}
+#cam img{position:absolute;left:0;top:0;width:941px;height:1672px}
+#sheet{position:absolute;left:0;top:0;transform-origin:0 0;mix-blend-mode:multiply;opacity:1;filter:blur(.5px) contrast(1.1)}
+#flick{position:absolute;inset:0;background:radial-gradient(circle at 905px 280px, rgba(255,170,80,.55), rgba(255,140,60,.12) 38%, rgba(0,0,0,0) 70%);mix-blend-mode:soft-light;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%);pointer-events:none}
+#grain{position:absolute;inset:0;width:100%;height:100%;opacity:.07;mix-blend-mode:overlay;pointer-events:none;image-rendering:pixelated}
+#bars{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 #000}
+#fade{position:absolute;inset:0;background:#000;opacity:1;transition:opacity 1.6s;pointer-events:none}
+#again{position:fixed;right:14px;bottom:14px;font:15px sans-serif;color:#d9c59a;background:rgba(0,0,0,.5);border:1px solid #8a7347;border-radius:20px;padding:8px 14px;cursor:pointer;opacity:0;transition:opacity .6s}
+</style></head><body>
+<div id="view"><div id="frame"><div id="cam">
+  <img src="./hanji_q.jpg" alt="">
+  <canvas id="sheet" width="600" height="960"></canvas>
+  <div id="flick"></div>
+</div><div id="vig"></div><canvas id="grain" width="160" height="284"></canvas><div id="fade"></div></div></div>
+<button id="again">다시 보기</button>
+<script type="module">
+import { makeWriter, quadMatrix } from './brushwrite.js';
+const P = new URLSearchParams(location.search);
+const NAME = (P.get('n') || '김현우').slice(0, 4), SUB = P.get('s') ?? '辛酉生';
+const frame = document.getElementById('frame'), cam = document.getElementById('cam');
+function fit() { const k = Math.max(innerWidth / 941, innerHeight / 1672); frame.style.transform = `translate(${(innerWidth - 941 * k) / 2}px, ${(innerHeight - 1672 * k) / 2}px) scale(${k})`; }
+addEventListener('resize', fit); fit();
+// 사진 속 종이 네 꼭짓점 (왼위, 오위, 오아래, 왼아래)
+const QUAD = [[292, 700], [836, 727], [906, 1456], [8, 1378]];
+const sheet = document.getElementById('sheet'), sg = sheet.getContext('2d');
+sheet.style.transform = quadMatrix(600, 960, QUAD);
+const FONT = `'${P.get('f') || 'Song Myung'}'`;
+await document.fonts.load(`200px ${FONT}`, NAME); await document.fonts.load("80px 'Song Myung'", SUB);
+const nameW = makeWriter({ text: NAME, font: FONT, size: 250, vertical: true, gap: 0.02, speed: 480, fat: 0.018, lift: 0.2, sylPause: 0.35 });
+const subW = makeWriter({ text: SUB.replace(/\s/g, ''), font: "'Song Myung'", size: 74, fat: 0.01, vertical: true, gap: 0.02, speed: 300, lift: 0.08, sylPause: 0.12 });
+const T_NAME = 1.6, T_SUB = T_NAME + nameW.total + 0.5, T_END = T_SUB + subW.total + 2.8;
+// 필름 결
+const gr = document.getElementById('grain'), gg = gr.getContext('2d'), gimg = gg.createImageData(160, 284);
+let t0 = performance.now();
+function frameLoop(now) {
+  const t = (now - t0) / 1000;
+  // 카메라: 처음엔 살짝 멀리서, 이름이 써지는 동안 천천히 다가가고 손에 든 듯 미세하게 흔들린다
+  const push = Math.min(1, t / (T_END - 0.5));
+  const e = push * push * (3 - 2 * push);
+  const s = 1.02 + e * 0.2;
+  const dx = Math.sin(t * 0.7) * 3 + Math.sin(t * 1.9) * 1.2, dy = Math.cos(t * 0.55) * 2.5 + Math.sin(t * 2.3) * 1;
+  const ry = -1.6 + e * 2.2; // 아주 조금 돌아 들어가는 느낌
+  const fl = 1 + Math.sin(t * 9.3) * 0.018 + Math.sin(t * 23.1) * 0.012 + (Math.random() - 0.5) * 0.02;
+  cam.style.transform = `perspective(1800px) rotateY(${ry}deg) translate(${dx - e * 25}px, ${dy - e * 40}px) scale(${s})`;
+  cam.style.filter = `brightness(${fl}) contrast(1.04) saturate(1.03)`;
+  document.getElementById('flick').style.opacity = 0.75 + (fl - 1) * 10;
+  // 먹
+  sg.clearRect(0, 0, 600, 960);
+  nameW.draw(t - T_NAME);
+  sg.save(); sg.filter = 'blur(3px)'; sg.globalAlpha = 0.28; sg.drawImage(nameW.canvas, 300 - nameW.W / 2 + 18, 70); sg.restore(); // 먹 번짐
+  sg.drawImage(nameW.canvas, 300 - nameW.W / 2 + 18, 70);
+  subW.draw(t - T_SUB);
+  sg.drawImage(subW.canvas, 300 - nameW.W / 2 - 70, 70 + nameW.H - subW.H);
+  // 결
+  const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gg.putImageData(gimg, 0, 0);
+  if (t > T_END) document.getElementById('again').style.opacity = 1;
+  requestAnimationFrame(frameLoop);
+}
+requestAnimationFrame(() => { document.getElementById('fade').style.opacity = 0; requestAnimationFrame(frameLoop); });
+document.getElementById('again').onclick = () => { t0 = performance.now(); document.getElementById('again').style.opacity = 0; };
+window.__T_END = T_END;
+</script></body></html>
