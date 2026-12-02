@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>월야당 굿즈 인쇄 파일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@900&family=Song+Myung&display=swap" rel="stylesheet" />
+<style>
+  body { margin:0; background:#0F0D14; color:#F3E9D2; font-family:'Gowun Batang',serif; }
+  header { padding:18px 22px; border-bottom:1px solid #3a3020; display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  header h1 { font-family:'Song Myung',serif; font-size:22px; margin:0 18px 0 0; color:#C9A961; }
+  label { font-size:13px; color:#C9A961; display:flex; flex-direction:column; gap:4px; }
+  input, select { background:#1a1622; color:#F3E9D2; border:1px solid #5a4a30; border-radius:4px; padding:7px 9px; font:15px 'Gowun Batang',serif; }
+  button { background:#2a1a10; color:#F3E9D2; border:1px solid #C9A961; border-radius:999px; padding:9px 18px; font:15px 'Gowun Batang',serif; cursor:pointer; }
+  main { padding:20px 22px 60px; display:flex; flex-direction:column; gap:30px; }
+  section h2 { font-family:'Song Myung',serif; font-weight:400; color:#C9A961; margin:0 0 10px; font-size:19px; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+  .row canvas { height:340px; width:auto; box-shadow:0 6px 24px #000a; background:#fff; }
+  .sec-cal .row canvas { height:250px; }
+  .note { font-size:13px; color:#9a8f80; }
+  .busy { opacity:.5; pointer-events:none; }
+</style>
+  <script type="module" crossorigin src="../assets/print-CKBLWx_S.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
+</head>
+<body>
+<header>
+  <h1>月夜堂 굿즈 인쇄 파일</h1>
+  <label>이름 <input id="n" value="김현우" maxlength="4" /></label>
+  <label>생일 <input id="b" type="date" value="1981-11-06" /></label>
+  <label>부적 <select id="k"><option value="jaemul">財 재물</option><option value="hapgyeok">及第 합격</option><option value="inyeon">緣 인연</option><option value="geongang">壽 건강</option><option value="musa">安 무사</option></select></label>
+  <label>축원 <select id="w"><option value="daetong">萬事亨通</option><option value="jaesu">財數大通</option><option value="muhwa">無病長壽</option><option value="hakup">學業成就</option><option value="gajeong">家和萬事</option></select></label>
+  <label>액자 종이 <select id="bg"><option value="1">한지 무늬 인쇄</option><option value="0">흰 바탕 (한지에 직접 인쇄)</option></select></label>
+  <button id="go">다시 그리기</button>
+</header>
+<main>
+  <p class="note">300dpi, 사방 재단 여백 2mm가 포함된 크기입니다. 가장자리 2mm는 잘려 나갑니다. 색은 화면용(RGB)이라 인쇄소 규격에 맞춰 CMYK로 바꿔 넣을 수 있습니다.</p>
+  <section><h2>① 부적 카드 · 54×86mm (앞/뒤)</h2><div class="row" id="card"></div><button data-dl="card">PDF 받기</button></section>
+  <section><h2>② 축원 액자 · A4 210×297mm</h2><div class="row" id="frame"></div><button data-dl="frame">PDF 받기</button></section>
+  <section class="sec-cal"><h2>③ 2027 내 달력 · 탁상 150×200mm (표지 + 12달)</h2><div class="row" id="cal"></div><button data-dl="cal">PDF 받기</button></section>
+</main>
+</body>
+</html>
